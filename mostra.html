@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ca" data-retolador="lila">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Peces d'@utils/estil</title>
+    <link rel="stylesheet" href="./estil.css" />
+    <style>
+      main {
+        max-width: 32rem;
+        padding: 1.5rem 1.25rem 3rem;
+        display: grid;
+        gap: 2rem;
+        justify-items: start;
+      }
+      main > * {
+        max-width: 100%;
+      }
+      .ample {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="ut-capcalera">
+      <a class="ut-signatura" href="https://utils.cat"
+        >utils/<span class="ut-marcat">repartidor</span></a
+      >
+    </header>
+    <main>
+      <h1 class="ut-nom" style="font-size: 3.125rem">Aquesta setmana</h1>
+      <p class="ut-avis ample" role="status"><strong>Repartit.</strong> Dilluns torna a canviar.</p>
+      <ul class="ut-llista ample">
+        <li><span class="ut-nom">cuina</span> Marta</li>
+        <li><span class="ut-nom">lavabo</span> Pol</li>
+      </ul>
+      <div class="ut-camp ample">
+        <label for="feina">Nom de la feina</label>
+        <p class="ut-camp__ajuda" id="feina-ajuda">Com en dieu a casa.</p>
+        <input id="feina" aria-describedby="feina-ajuda" value="Escombraries" />
+      </div>
+      <div class="ut-camp ample">
+        <label for="qui">Qui comença?</label>
+        <p class="ut-camp__error" id="qui-error">Falta triar qui comença.</p>
+        <input id="qui" aria-describedby="qui-error" aria-invalid="true" />
+      </div>
+      <div>
+        <label class="ut-casella"><input type="checkbox" checked /> Cuina</label>
+        <label class="ut-casella"><input type="checkbox" /> Lavabo</label>
+      </div>
+      <div>
+        <span class="ut-etiqueta ut-etiqueta--nova">Nova</span>
+        <span class="ut-etiqueta ut-etiqueta--proves">En proves</span>
+        <span class="ut-etiqueta ut-etiqueta--aviat">Aviat</span>
+      </div>
+      <div>
+        <button class="ut-boto">Torna a repartir</button>
+        <button class="ut-boto ut-boto--segon">Comparteix</button>
+      </div>
+      <p class="ut-avis ut-avis--error ample" role="alert">
+        No s'ha pogut desar. Torna-ho a provar.
+      </p>
+    </main>
+  </body>
+</html>

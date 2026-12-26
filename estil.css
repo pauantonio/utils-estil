@@ -1,0 +1,224 @@
+@import './signatura.css';
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 500;
+  font-display: swap;
+  src: url('./lletra/schibsted-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./lletra/schibsted-700.woff2') format('woff2');
+}
+
+:root {
+  --tinta: #1b1430;
+  --gris: #6d6780;
+  --fons: #ffffff;
+  --error: #c2261c;
+  --linia: 3px solid var(--tinta);
+  --lletra: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--fons);
+  color: var(--tinta);
+  font: 500 1.1875rem / 1.35 var(--lletra);
+  letter-spacing: -0.01em;
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 4px solid var(--blau);
+  outline-offset: 2px;
+}
+
+/* Noms i títols: sempre molt gruixuts i junts */
+.ut-nom {
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+.ut-marcat--proves {
+  background: repeating-linear-gradient(
+      -55deg,
+      var(--retolador) 0 0.11em,
+      transparent 0.11em 0.19em
+    )
+    0 78% / 100% 44% no-repeat;
+}
+
+/* Capçalera d'una eina */
+.ut-capcalera {
+  padding: 1.25rem;
+  border-bottom: var(--linia);
+}
+.ut-capcalera .ut-signatura {
+  font-size: 2.375rem;
+}
+
+/* Botons */
+.ut-boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.375rem 0.625rem;
+  border: var(--linia);
+  border-radius: 0;
+  background: var(--tinta);
+  color: var(--fons);
+  font: 700 1.25rem / 1.2 var(--lletra);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ut-boto:hover,
+.ut-boto--segon {
+  background: var(--fons);
+  color: var(--tinta);
+}
+.ut-boto--segon:hover {
+  background: var(--tinta);
+  color: var(--fons);
+}
+.ut-boto:disabled {
+  border-color: var(--gris);
+  background: var(--gris);
+  color: var(--fons);
+  cursor: default;
+}
+
+/* Camps */
+.ut-camp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.ut-camp label {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.ut-camp__ajuda {
+  color: var(--gris);
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+.ut-camp__error {
+  color: var(--error);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.ut-camp input,
+.ut-camp textarea,
+.ut-camp select {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 0.875rem;
+  border: var(--linia);
+  border-radius: 0;
+  background: var(--fons);
+  color: var(--tinta);
+  font: 500 1.1875rem / 1.35 var(--lletra);
+}
+.ut-camp textarea {
+  resize: vertical;
+}
+.ut-camp [aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+/* Casella */
+.ut-casella {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+}
+.ut-casella input {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  appearance: none;
+  border: var(--linia);
+  background: var(--fons);
+}
+.ut-casella input:checked {
+  background: var(--retolador, var(--groc))
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%231B1430' stroke-width='4'%3E%3Cpath d='M4 11.5L9 16.5L18.5 5.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Etiquetes d'estat */
+.ut-etiqueta {
+  display: inline-block;
+  padding: 0.125rem 0.625rem 0.25rem;
+  border: var(--linia);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ut-etiqueta--nova {
+  background: var(--tinta);
+  color: var(--fons);
+}
+.ut-etiqueta--proves {
+  border-style: dashed;
+}
+.ut-etiqueta--aviat {
+  border-color: var(--gris);
+  color: var(--gris);
+}
+
+/* Avís */
+.ut-avis {
+  padding: 0.875rem 1rem 1rem;
+  background: var(--retolador, var(--groc));
+}
+.ut-avis--error {
+  border: 3px solid var(--error);
+  background: var(--fons);
+  color: var(--error);
+}
+
+/* Llista de parelles: què i qui, què i quant */
+.ut-llista {
+  margin: 0;
+  padding: 0;
+  border-bottom: var(--linia);
+  list-style: none;
+}
+.ut-llista > li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 0 1rem;
+  border-top: var(--linia);
+}
+.ut-llista .ut-nom {
+  font-size: 1.625rem;
+}
