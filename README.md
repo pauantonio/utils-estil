@@ -6,7 +6,7 @@ El sistema de disseny de les eines d'utils.cat. `mostra.html` ensenya totes les 
 
 ```sh
 git submodule add https://github.com/pauantonio/utils-estil.git compartit/estil
-git -C compartit/estil checkout v0.1.0
+git -C compartit/estil checkout v0.2.0
 ```
 
 Al `package.json`, `"workspaces": ["compartit/*"]`, i després `npm install @utils/estil`.
@@ -29,6 +29,8 @@ Només `signatura.css`:
 ```html
 <a class="ut-signatura" href="https://utils.cat" data-retolador="rosa">utils/<span class="ut-marcat">votem</span></a>
 ```
+
+Si el fons és fosc, afegeix-hi `data-fons="fosc"`, a l'enllaç o a `<html>`: `utils/` surt en blanc i el retolador cobreix tot el nom.
 
 ## Versions
 
