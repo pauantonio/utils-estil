@@ -6,13 +6,28 @@
   src: url('./lletra/schibsted-800.woff2') format('woff2');
 }
 
+/* Els vint retoladors, en l'ordre en què es donen a les eines */
 :root {
   --groc: #ffe54a;
   --rosa: #ff9bd2;
-  --verd: #7deba4;
   --blau: #8fd0ff;
-  --taronja: #ff9a4d;
   --lila: #c7a6ff;
+  --verd: #7deba4;
+  --taronja: #ff9a4d;
+  --turquesa: #29ccc6;
+  --herba: #28c970;
+  --anyil: #899efe;
+  --menta: #b5f5cb;
+  --fucsia: #e67de3;
+  --mostassa: #dcb91c;
+  --pressec: #feca86;
+  --glicina: #e3c4fe;
+  --gel: #79ecf2;
+  --mar: #22b4fa;
+  --llima: #bce144;
+  --oliva: #a0b86c;
+  --coral: #f68088;
+  --galta: #feb9c0;
 }
 
 /* El color d'una eina: <html data-retolador="lila"> */
@@ -22,27 +37,102 @@
 [data-retolador='rosa'] {
   --retolador: var(--rosa);
 }
-[data-retolador='verd'] {
-  --retolador: var(--verd);
-}
 [data-retolador='blau'] {
   --retolador: var(--blau);
-}
-[data-retolador='taronja'] {
-  --retolador: var(--taronja);
 }
 [data-retolador='lila'] {
   --retolador: var(--lila);
 }
+[data-retolador='verd'] {
+  --retolador: var(--verd);
+}
+[data-retolador='taronja'] {
+  --retolador: var(--taronja);
+}
+[data-retolador='turquesa'] {
+  --retolador: var(--turquesa);
+}
+[data-retolador='herba'] {
+  --retolador: var(--herba);
+}
+[data-retolador='anyil'] {
+  --retolador: var(--anyil);
+}
+[data-retolador='menta'] {
+  --retolador: var(--menta);
+}
+[data-retolador='fucsia'] {
+  --retolador: var(--fucsia);
+}
+[data-retolador='mostassa'] {
+  --retolador: var(--mostassa);
+}
+[data-retolador='pressec'] {
+  --retolador: var(--pressec);
+}
+[data-retolador='glicina'] {
+  --retolador: var(--glicina);
+}
+[data-retolador='gel'] {
+  --retolador: var(--gel);
+}
+[data-retolador='mar'] {
+  --retolador: var(--mar);
+}
+[data-retolador='llima'] {
+  --retolador: var(--llima);
+}
+[data-retolador='oliva'] {
+  --retolador: var(--oliva);
+}
+[data-retolador='coral'] {
+  --retolador: var(--coral);
+}
+[data-retolador='galta'] {
+  --retolador: var(--galta);
+}
+
+/* El traç: mitja lletra sobre blanc. Sobre fosc cobreix tot el nom, que va en tinta. */
+:root,
+[data-fons='clar'] {
+  --signatura: #1b1430;
+  --marca: 47% -0.12em 1% -0.1em;
+  --marca-text: initial;
+  --marca-marge: 0;
+}
+[data-fons='fosc'],
+.ut-marcat--ple {
+  --marca: -1% -0.15em -9% -0.13em;
+  --marca-text: #1b1430;
+  --marca-marge: 0.13em;
+}
+[data-fons='fosc'] {
+  --signatura: #f0eff8;
+}
 
 .ut-marcat {
-  margin-inline-start: -0.05em;
-  padding-inline: 0.05em;
-  background: linear-gradient(var(--retolador) 0 0) 0 72% / 100% 38% no-repeat;
+  position: relative;
+  isolation: isolate;
+  margin-inline: var(--marca-marge);
+  color: var(--marca-text, inherit);
+  white-space: nowrap;
+}
+.ut-marcat::before {
+  --trac: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M4.500 5.500C60 3 130 4 196.500 1.500C198.800 1.500 199.500 3 199.200 6L196.500 33C196.200 36 195 37 192.500 37C130 36 62 39 5 38.600C1.800 38.600 .5 37 .8 34L2.400 8.500C2.600 6.500 3 5.600 4.500 5.500Z'/%3E%3C/svg%3E");
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--marca);
+  background: var(--retolador);
+  -webkit-mask: var(--trac) 0 0 / 100% 100% no-repeat;
+  mask: var(--trac) 0 0 / 100% 100% no-repeat;
 }
 
 .ut-signatura {
-  color: #1b1430;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--signatura);
   font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
@@ -50,7 +140,4 @@
   letter-spacing: -0.05em;
   text-decoration: none;
   white-space: nowrap;
-}
-.ut-signatura .ut-marcat {
-  margin-inline-start: 0;
 }
