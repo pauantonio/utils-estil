@@ -1,74 +1,760 @@
 <!doctype html>
-<html lang="ca" data-retolador="lila">
+<html lang="ca" data-retolador="verd">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Peces d'@utils/estil</title>
     <link rel="stylesheet" href="./estil.css" />
     <style>
+      /* Només per a aquesta pàgina */
       main {
-        max-width: 32rem;
-        padding: 1.5rem 1.25rem 3rem;
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 0 var(--marge) var(--e-8);
+      }
+      main > section {
         display: grid;
-        gap: 2rem;
+        gap: var(--e-5);
+        padding: var(--e-6) 0;
+        border-top: 1px solid var(--fil);
+      }
+      .quadre {
+        display: grid;
+        gap: var(--e-5) var(--e-6);
+        align-items: start;
+      }
+      .fila {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--e-3);
+      }
+      .pila {
+        display: grid;
+        gap: var(--e-3);
         justify-items: start;
       }
-      main > * {
-        max-width: 100%;
+      .controls {
+        position: sticky;
+        z-index: 3;
+        top: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--e-3);
+        padding: var(--e-3) var(--marge);
+        background: var(--fons);
       }
-      .ample {
-        width: 100%;
+      .retoladors {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--e-4);
       }
-      .fosc {
-        padding: 1.25rem;
-        background: var(--tinta);
+      @media (min-width: 60rem) {
+        main > section {
+          grid-template-columns: 14rem minmax(0, 1fr);
+        }
+        .quadre {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .controls {
+          grid-template-columns: 16rem 16rem;
+          justify-content: end;
+        }
+        .retoladors {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
       }
     </style>
   </head>
   <body>
-    <header class="ut-capcalera">
-      <a class="ut-signatura" href="https://utils.cat"
-        >utils/<span class="ut-marcat">repartidor</span></a
-      >
-    </header>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <g id="i-enrere"><path d="m15 18-6-6 6-6" /></g>
+        <g id="i-endavant"><path d="m9 18 6-6-6-6" /></g>
+        <g id="i-avall"><path d="m6 9 6 6 6-6" /></g>
+        <g id="i-tanca"><path d="M18 6 6 18M6 6l12 12" /></g>
+        <g id="i-fet"><path d="M20 6 9 17l-5-5" /></g>
+        <g id="i-mes"><path d="M5 12h14M12 5v14" /></g>
+        <g id="i-menys"><path d="M5 12h14" /></g>
+        <g id="i-gira"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></g>
+        <g id="i-cerca">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </g>
+        <g id="i-error">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 8v4M12 16h.01" />
+        </g>
+        <g id="i-info">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4M12 8h.01" />
+        </g>
+        <g id="i-opcions">
+          <circle cx="5" cy="12" r="1" />
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="19" cy="12" r="1" />
+        </g>
+        <g id="i-nevera">
+          <path
+            d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM5 10h14M15 7v6"
+          />
+        </g>
+      </defs>
+    </svg>
+
+    <div class="controls">
+      <select class="ut-entrada" id="color" aria-label="Retolador"></select>
+      <div class="ut-segment" role="group" aria-label="Fons">
+        <button type="button" aria-pressed="true" data-fons-nou="clar">Clar</button>
+        <button type="button" aria-pressed="false" data-fons-nou="fosc">Fosc</button>
+      </div>
+    </div>
+
     <main>
-      <h1 class="ut-nom" style="font-size: 3.125rem">Aquesta setmana</h1>
-      <p class="ut-avis ample" role="status"><strong>Repartit.</strong> Dilluns torna a canviar.</p>
-      <ul class="ut-llista ample">
-        <li><span class="ut-nom">cuina</span> Marta</li>
-        <li><span class="ut-nom">lavabo</span> Pol</li>
-      </ul>
-      <div class="ut-camp ample">
-        <label for="feina">Nom de la feina</label>
-        <p class="ut-camp__ajuda" id="feina-ajuda">Com en dieu a casa.</p>
-        <input id="feina" aria-describedby="feina-ajuda" value="Escombraries" />
-      </div>
-      <div class="ut-camp ample">
-        <label for="qui">Qui comença?</label>
-        <p class="ut-camp__error" id="qui-error">Falta triar qui comença.</p>
-        <input id="qui" aria-describedby="qui-error" aria-invalid="true" />
-      </div>
-      <div>
-        <label class="ut-casella"><input type="checkbox" checked /> Cuina</label>
-        <label class="ut-casella"><input type="checkbox" /> Lavabo</label>
-      </div>
-      <div>
-        <span class="ut-etiqueta ut-etiqueta--nova">Nova</span>
-        <span class="ut-etiqueta ut-etiqueta--proves">En proves</span>
-        <span class="ut-etiqueta ut-etiqueta--aviat">Aviat</span>
-      </div>
-      <div>
-        <button class="ut-boto">Torna a repartir</button>
-        <button class="ut-boto ut-boto--segon">Comparteix</button>
-      </div>
-      <p class="fosc ample" data-fons="fosc">
-        <a class="ut-signatura" href="https://utils.cat"
-          >utils/<span class="ut-marcat">repartidor</span></a
-        >
-      </p>
-      <p class="ut-avis ut-avis--error ample" role="alert">
-        No s'ha pogut desar. Torna-ho a provar.
-      </p>
+      <header style="padding: var(--e-6) 0 var(--e-7)">
+        <h1 class="ut-nom"><span class="ut-marcat">peces</span></h1>
+        <p style="padding-top: var(--e-3)">
+          Totes les classes <code>ut-</code>. Per saber quina toca, mira el README.
+        </p>
+      </header>
+
+      <section>
+        <h2 class="ut-seccio">Retolador</h2>
+        <div class="pila" style="gap: var(--e-6)">
+          <div class="fila" style="gap: var(--e-6)">
+            <span class="ut-titol"><span class="ut-marcat">Normal</span></span>
+            <span class="ut-titol"><span class="ut-marcat ut-marcat--proves">En proves</span></span>
+            <span class="ut-titol"><span class="ut-marcat ut-marcat--ple">Ple</span></span>
+            <a class="ut-signatura" href="https://utils.cat"
+              >utils/<span class="ut-marcat">signatura</span></a
+            >
+          </div>
+          <div class="retoladors" id="retoladors" style="width: 100%"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ut-seccio">Text</h2>
+        <div class="pila">
+          <p class="ut-nom">Nom</p>
+          <p class="ut-titol">Títol</p>
+          <p class="ut-seccio">Secció</p>
+          <p class="ut-apartat">Apartat</p>
+          <p>
+            Text, amb <a href="#text">un enllaç</a> i <strong class="ut-fort">una dada</strong>.
+          </p>
+          <p class="ut-detall">Detall</p>
+          <p class="ut-xifra">326 €</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ut-seccio">Botons</h2>
+        <div class="pila">
+          <div class="fila">
+            <button type="button" class="ut-boto">Desa</button>
+            <button type="button" class="ut-boto ut-boto--segon">Copia</button>
+            <button type="button" class="ut-boto ut-boto--perill">Esborra</button>
+            <button type="button" class="ut-boto" disabled>Desa</button>
+            <button type="button" class="ut-boto" aria-busy="true">
+              <svg class="ut-gira"><use href="#i-gira" /></svg>Desant…
+            </button>
+          </div>
+          <div class="fila">
+            <button type="button" class="ut-boto ut-boto--petit">Desa</button>
+            <button type="button" class="ut-boto ut-boto--segon ut-boto--petit">Torna-hi</button>
+            <button type="button" class="ut-boto-icona" aria-label="Tanca">
+              <svg><use href="#i-tanca" /></svg>
+            </button>
+          </div>
+          <div class="fila" style="gap: var(--e-5)">
+            <button type="button" class="ut-enllac">Comença de nou</button>
+            <button type="button" class="ut-enllac ut-enllac--perill">Esborra la llista</button>
+          </div>
+          <div class="fila">
+            <div class="ut-partit">
+              <button type="button" class="ut-boto">Desa els canvis</button>
+              <button
+                type="button"
+                class="ut-boto ut-partit__fletxa ut-obre"
+                aria-label="Més maneres de desar"
+                aria-haspopup="menu"
+                data-obre="menu-desar"
+              >
+                <svg><use href="#i-avall" /></svg>
+              </button>
+            </div>
+            <div class="ut-partit">
+              <button type="button" class="ut-boto ut-boto--segon ut-boto--petit">Copia'l</button>
+              <button
+                type="button"
+                class="ut-boto ut-boto--segon ut-boto--petit ut-partit__fletxa ut-obre"
+                aria-label="Més maneres de copiar"
+                aria-haspopup="menu"
+                data-obre="menu-desar"
+              >
+                <svg><use href="#i-avall" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ut-seccio">Camps</h2>
+        <div class="quadre">
+          <div class="ut-camp">
+            <label for="nom">Nom</label>
+            <input class="ut-entrada" id="nom" value="Jana" />
+          </div>
+          <div class="ut-camp">
+            <label for="nota">Nota <span>(opcional)</span></label>
+            <p class="ut-camp__ajuda" id="nota-ajuda">Només la veu el teu grup.</p>
+            <input
+              class="ut-entrada"
+              id="nota"
+              aria-describedby="nota-ajuda"
+              placeholder="Ex.: sense lactosa"
+            />
+          </div>
+          <div class="ut-camp">
+            <label for="correu">Correu electrònic</label>
+            <input
+              class="ut-entrada"
+              id="correu"
+              value="jana@"
+              aria-invalid="true"
+              aria-describedby="correu-error"
+            />
+            <p class="ut-camp__error" id="correu-error">
+              Falta la segona part, com ara jana@exemple.cat.
+            </p>
+          </div>
+          <div class="ut-camp">
+            <label for="gala">Gala</label>
+            <input class="ut-entrada" id="gala" value="Gala 2026" disabled />
+          </div>
+          <div class="ut-camp">
+            <label for="categoria">Categoria, amb el del navegador</label>
+            <select class="ut-entrada" id="categoria">
+              <option>Nevera</option>
+              <option>Rebost</option>
+            </select>
+          </div>
+          <div class="ut-camp">
+            <span class="ut-camp__nom" id="unitat-nom">Unitat, amb menú</span>
+            <button
+              type="button"
+              class="ut-entrada ut-obre"
+              role="combobox"
+              aria-labelledby="unitat-nom"
+              aria-haspopup="listbox"
+              data-obre="menu-unitat"
+            >
+              <span>quilos</span><svg><use href="#i-avall" /></svg>
+            </button>
+          </div>
+          <div class="ut-camp">
+            <label for="preu">Preu per nit</label>
+            <span class="ut-dins">
+              <input class="ut-entrada" id="preu" inputmode="decimal" value="30" />
+              <span class="ut-unitat">€</span>
+            </span>
+          </div>
+          <div class="ut-camp">
+            <label for="cerca">Cerca un producte</label>
+            <span class="ut-dins">
+              <svg><use href="#i-cerca" /></svg>
+              <input class="ut-entrada" id="cerca" type="search" value="ll" />
+            </span>
+          </div>
+          <div class="ut-camp">
+            <label for="pin">PIN de l'esdeveniment</label>
+            <input class="ut-entrada ut-pin" id="pin" inputmode="numeric" value="4821" />
+          </div>
+          <div class="ut-camp">
+            <span class="ut-camp__nom">Infants</span>
+            <div class="ut-pas" role="group" aria-label="Infants">
+              <button type="button" aria-label="Un menys">
+                <svg><use href="#i-menys" /></svg>
+              </button>
+              <output>24</output>
+              <button type="button" aria-label="Un més">
+                <svg><use href="#i-mes" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="ut-camp">
+            <label for="explica">Explica'm-ho</label>
+            <textarea class="ut-entrada" id="explica"></textarea>
+          </div>
+          <div class="ut-camp">
+            <label for="jurat">Jurat <output id="jurat-valor">60 %</output></label>
+            <input class="ut-lliscant" id="jurat" type="range" value="60" step="5" />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ut-seccio">Triar</h2>
+        <div class="quadre">
+          <div>
+            <label class="ut-casella"
+              ><input class="ut-check" type="checkbox" checked /><span
+                >Mostra qui ho ha afegit<br /><span class="ut-detall"
+                  >Les inicials surten al costat.</span
+                ></span
+              ></label
+            >
+            <label class="ut-casella"
+              ><input class="ut-check" type="checkbox" /><span>Recorda'm</span></label
+            >
+            <label class="ut-casella"
+              ><input class="ut-check" type="radio" name="qui" checked /><span
+                >Vinc a veure-ho</span
+              ></label
+            >
+            <label class="ut-casella"
+              ><input class="ut-check" type="radio" name="qui" /><span
+                >Formo part d'un grup</span
+              ></label
+            >
+          </div>
+          <div>
+            <label class="ut-commuta"
+              ><span
+                ><span class="ut-fort">Jurat</span><br /><span class="ut-detall"
+                  >Puntua des del panell</span
+                ></span
+              ><input class="ut-interruptor" type="checkbox" role="switch" checked
+            /></label>
+            <label class="ut-commuta"
+              ><span class="ut-fort">Codis de votació</span
+              ><input class="ut-interruptor" type="checkbox" role="switch"
+            /></label>
+          </div>
+          <div class="ut-tries">
+            <button type="button" class="ut-tria" aria-pressed="true">
+              Setmana 1 <small>25-27 juny</small>
+            </button>
+            <button type="button" class="ut-tria" aria-pressed="false">
+              Setmana 2 <small>30 juny - 4 jul.</small>
+            </button>
+            <button type="button" class="ut-tria" aria-pressed="false" disabled>
+              Setmana 3 <small>Plena</small>
+            </button>
+            <div class="ut-partit">
+              <button type="button" class="ut-tria" aria-pressed="true">
+                Menjador <small>Càtering</small>
+              </button>
+              <button
+                type="button"
+                class="ut-tria ut-partit__fletxa ut-obre"
+                aria-pressed="true"
+                aria-label="Com i quan: Menjador"
+                aria-haspopup="menu"
+                data-obre="menu-menjador"
+              >
+                <svg><use href="#i-avall" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="pila">
+            <div class="ut-segment" role="group" aria-label="Ordena" style="width: 100%">
+              <button type="button" aria-pressed="false">Súper</button>
+              <button type="button" aria-pressed="true">Per categories</button>
+            </div>
+            <div class="ut-xips">
+              <button type="button" class="ut-xip" aria-pressed="true">Totes</button>
+              <button type="button" class="ut-xip" aria-pressed="false">Nevera</button>
+              <button type="button" class="ut-xip" aria-pressed="false">Rebost</button>
+            </div>
+            <nav class="ut-pestanyes" aria-label="Preus">
+              <a href="#general" aria-current="page"><span class="ut-marcat">General</span></a>
+              <a href="#periodes">Períodes</a>
+              <a href="#descomptes">Descomptes</a>
+            </nav>
+          </div>
+          <div class="ut-colors" role="radiogroup" aria-label="Color" id="colors"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ut-seccio">Llistes</h2>
+        <div class="quadre">
+          <div>
+            <div class="ut-grup">
+              <span class="ut-ico"
+                ><svg><use href="#i-nevera" /></svg
+              ></span>
+              <h3 class="ut-apartat">Nevera</h3>
+              <span class="ut-grup__quants">2</span>
+            </div>
+            <ul class="ut-llista">
+              <li>
+                <label class="ut-fila"
+                  ><input class="ut-check" type="checkbox" /><span class="ut-fila__text">Llet</span
+                  ><span class="ut-fila__final">2 l</span></label
+                >
+              </li>
+              <li>
+                <label class="ut-fila ut-fila--feta"
+                  ><input class="ut-check" type="checkbox" checked /><span class="ut-fila__text"
+                    >Ous</span
+                  ><span class="ut-fila__final">12 unitats</span></label
+                >
+              </li>
+            </ul>
+          </div>
+          <ul class="ut-llista ut-llista--tancada">
+            <li>
+              <a class="ut-fila" href="#compra"
+                ><span class="ut-ico ut-ico--fila"
+                  ><svg><use href="#i-nevera" /></svg></span
+                ><span class="ut-fila__text"
+                  ><span class="ut-fort">Compra</span
+                  ><span class="ut-detall">6 pendents</span></span
+                ><svg><use href="#i-endavant" /></svg
+              ></a>
+            </li>
+            <li>
+              <div class="ut-fila">
+                <span class="ut-inicials">JP</span
+                ><span class="ut-fila__text"
+                  ><span class="ut-fort">Autocar</span
+                  ><span class="ut-detall">Anada i tornada</span></span
+                ><span class="ut-fila__xifra">620 €</span>
+              </div>
+            </li>
+          </ul>
+          <div>
+            <details class="ut-plegable" open>
+              <summary>
+                Què inclou el matí<svg><use href="#i-avall" /></svg>
+              </summary>
+              <p>Activitats, material i sortides.</p>
+            </details>
+            <details class="ut-plegable">
+              <summary>
+                Com es calcula el descompte<svg><use href="#i-avall" /></svg>
+              </summary>
+              <p>El 10 % del matí i la tarda.</p>
+            </details>
+          </div>
+          <div class="ut-buit">
+            <h3 class="ut-seccio">La llista és buida</h3>
+            <p>Afegeix el que us falta des del catàleg, o escriu-ho.</p>
+            <button type="button" class="ut-boto">Afegeix</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ut-seccio">Avisos</h2>
+        <div class="quadre">
+          <div class="ut-avis" role="status">
+            <svg><use href="#i-info" /></svg>
+            <div>Aquest càlcul es va fer amb uns altres preus.</div>
+          </div>
+          <div class="ut-avis ut-avis--error">
+            <svg><use href="#i-error" /></svg>
+            <div><strong>No s'ha pogut desar.</strong> Comprova la connexió.</div>
+          </div>
+          <div class="ut-breu" role="status">
+            <span>«Llet» esborrat</span><button type="button" class="ut-enllac">Desfés</button>
+          </div>
+          <div class="fila">
+            <span class="ut-etiqueta ut-etiqueta--nova">Nova</span>
+            <span class="ut-etiqueta ut-etiqueta--proves">En proves</span>
+            <span class="ut-etiqueta">Oberta</span>
+            <span class="ut-etiqueta ut-etiqueta--aviat">Aviat</span>
+          </div>
+          <div class="pila" aria-hidden="true">
+            <span class="ut-esquelet" style="width: 55%; height: 2.25rem"></span>
+            <span class="ut-esquelet" style="width: 100%; height: 1rem"></span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ut-seccio">Fulls i menús</h2>
+        <div class="fila">
+          <button type="button" class="ut-boto ut-boto--segon" data-obre="full">
+            Obre un full
+          </button>
+          <button
+            type="button"
+            class="ut-boto-icona"
+            aria-label="Més opcions"
+            aria-haspopup="menu"
+            data-obre="menu-opcions"
+          >
+            <svg><use href="#i-opcions" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ut-seccio">Barres</h2>
+        <div class="quadre">
+          <div class="ut-barra">
+            <a class="ut-barra__on" href="#llistes"
+              ><svg><use href="#i-enrere" /></svg>Llistes</a
+            ><a class="ut-inicials" href="#perfil" aria-label="El meu perfil">JP</a>
+          </div>
+          <div class="ut-accions">
+            <p class="ut-xifra" style="flex: 1"><span class="ut-marcat">310 €</span></p>
+            <button type="button" class="ut-boto">Desa</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ut-seccio">Resums i taules</h2>
+        <div class="quadre">
+          <dl class="ut-resum">
+            <div>
+              <dt>Preu base, 3 setmanes</dt>
+              <dd>195 €</dd>
+            </div>
+            <div>
+              <dt>Descompte esplai</dt>
+              <dd>−19 €</dd>
+            </div>
+            <div class="ut-resum__total">
+              <dt class="ut-seccio">Total</dt>
+              <dd class="ut-xifra"><span class="ut-marcat">176 €</span></dd>
+            </div>
+          </dl>
+          <table class="ut-taula">
+            <thead>
+              <tr>
+                <th scope="col">Servei</th>
+                <th scope="col" class="ut-taula__n">1 setmana</th>
+                <th scope="col" class="ut-taula__n">2 setmanes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Matí</th>
+                <td class="ut-taula__n">72 €</td>
+                <td class="ut-taula__n">137 €</td>
+              </tr>
+              <tr>
+                <th scope="row">Menjador</th>
+                <td class="ut-taula__n">38 €</td>
+                <td class="ut-taula__n">76 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="ut-seccio">Votar</h2>
+        <div class="quadre">
+          <div>
+            <button type="button" class="ut-vot" aria-pressed="true">
+              <span class="ut-vot__num">1</span
+              ><span><strong>La Colla del Terrat</strong><br />Coreografia</span
+              ><span class="ut-vot__marca"
+                ><svg><use href="#i-fet" /></svg
+              ></span>
+            </button>
+            <button type="button" class="ut-vot" aria-pressed="false">
+              <span class="ut-vot__num">2</span
+              ><span><strong>Duet de Nit</strong><br />Cançó amb guitarra</span
+              ><span class="ut-vot__marca"
+                ><svg><use href="#i-fet" /></svg
+              ></span>
+            </button>
+          </div>
+          <div class="ut-nota" role="group" aria-label="Interpretació" id="nota-jurat"></div>
+        </div>
+      </section>
     </main>
+
+    <dialog class="ut-full" id="full" aria-labelledby="full-titol">
+      <div class="ut-full__dins">
+        <div class="ut-full__cap">
+          <h2 class="ut-seccio" id="full-titol">Esborrar la llista?</h2>
+          <button type="button" class="ut-boto-icona" aria-label="Tanca" data-tanca>
+            <svg><use href="#i-tanca" /></svg>
+          </button>
+        </div>
+        <p>També se n'esborraran 6 elements. No es pot desfer.</p>
+        <div class="ut-full__accions">
+          <button type="button" class="ut-boto ut-boto--segon" data-tanca>Deixa-ho</button>
+          <button type="button" class="ut-boto ut-boto--perill" data-tanca>Esborra</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="ut-menu" id="menu-opcions" aria-label="Més opcions">
+      <div class="ut-full__cap ut-menu__cap">
+        <p class="ut-seccio">Més opcions</p>
+        <button type="button" class="ut-boto-icona" aria-label="Tanca" data-tanca>
+          <svg><use href="#i-tanca" /></svg>
+        </button>
+      </div>
+      <div class="ut-menu__dins" role="menu" aria-label="Més opcions">
+        <button type="button" role="menuitem" data-tanca>Edita</button>
+        <button type="button" role="menuitem" data-tanca>Comparteix</button>
+        <hr />
+        <button type="button" role="menuitem" class="ut-menu__perill" data-tanca>Esborra</button>
+      </div>
+    </dialog>
+
+    <dialog class="ut-menu" id="menu-desar" aria-label="Més maneres de desar">
+      <div class="ut-full__cap ut-menu__cap">
+        <p class="ut-seccio">Més maneres de desar</p>
+        <button type="button" class="ut-boto-icona" aria-label="Tanca" data-tanca>
+          <svg><use href="#i-tanca" /></svg>
+        </button>
+      </div>
+      <div class="ut-menu__dins" role="menu" aria-label="Més maneres de desar">
+        <button type="button" role="menuitem" data-tanca>
+          <span>Desa'l com un de nou<small>L'original no canvia</small></span>
+        </button>
+        <button type="button" role="menuitem" data-tanca>Desa'l i copia el resum</button>
+      </div>
+    </dialog>
+
+    <dialog class="ut-menu" id="menu-unitat" aria-label="Unitat">
+      <div class="ut-full__cap ut-menu__cap">
+        <p class="ut-seccio">Unitat</p>
+        <button type="button" class="ut-boto-icona" aria-label="Tanca" data-tanca>
+          <svg><use href="#i-tanca" /></svg>
+        </button>
+      </div>
+      <div class="ut-menu__dins" role="listbox" aria-label="Unitat">
+        <button type="button" role="option" aria-selected="false" data-tanca>
+          <span>unitats</span><svg class="ut-menu__fet"><use href="#i-fet" /></svg>
+        </button>
+        <button type="button" role="option" aria-selected="true" data-tanca>
+          <span>quilos</span><svg class="ut-menu__fet"><use href="#i-fet" /></svg>
+        </button>
+        <button type="button" role="option" aria-selected="false" data-tanca>
+          <span>litres</span><svg class="ut-menu__fet"><use href="#i-fet" /></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <dialog class="ut-menu" id="menu-menjador" aria-label="Menjador">
+      <div class="ut-full__cap ut-menu__cap">
+        <p class="ut-seccio">Menjador</p>
+        <button type="button" class="ut-boto-icona" aria-label="Tanca" data-tanca>
+          <svg><use href="#i-tanca" /></svg>
+        </button>
+      </div>
+      <div class="ut-menu__dins" role="menu" aria-label="Menjador">
+        <p class="ut-menu__grup">Quines setmanes</p>
+        <label class="ut-casella"
+          ><input class="ut-check" type="checkbox" role="menuitemcheckbox" checked /><span
+            >Setmana 1</span
+          ></label
+        >
+        <label class="ut-casella"
+          ><input class="ut-check" type="checkbox" role="menuitemcheckbox" /><span
+            >Setmana 2</span
+          ></label
+        >
+      </div>
+    </dialog>
+
+    <script>
+      const arrel = document.documentElement
+      const nom = { fucsia: 'fúcsia', pressec: 'préssec' }
+      const colors =
+        'groc rosa blau lila verd taronja turquesa herba anyil menta fucsia mostassa pressec glicina gel mar llima oliva coral galta'.split(
+          ' ',
+        )
+
+      for (const svg of document.querySelectorAll('body > :not(svg:first-child) svg')) {
+        for (const [k, v] of Object.entries({
+          viewBox: '0 0 24 24',
+          width: 22,
+          height: 22,
+          fill: 'none',
+          stroke: 'currentColor',
+          'stroke-width': 2,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'aria-hidden': true,
+        }))
+          svg.setAttribute(k, v)
+      }
+
+      const tria = document.getElementById('color')
+      for (const c of colors) {
+        tria.add(new Option(nom[c] ?? c, c, false, c === arrel.dataset.retolador))
+        retoladors.insertAdjacentHTML(
+          'beforeend',
+          `<span class="ut-seccio" data-retolador="${c}"><span class="ut-marcat">${nom[c] ?? c}</span></span>`,
+        )
+        document
+          .getElementById('colors')
+          .insertAdjacentHTML(
+            'beforeend',
+            `<button type="button" class="ut-color" role="radio" data-retolador="${c}" aria-checked="${c === 'verd'}" aria-label="${nom[c] ?? c}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><use href="#i-fet" /></svg></button>`,
+          )
+      }
+      for (let n = 1; n <= 10; n++)
+        document
+          .getElementById('nota-jurat')
+          .insertAdjacentHTML(
+            'beforeend',
+            `<button type="button" aria-pressed="${n === 8}">${n}</button>`,
+          )
+
+      tria.onchange = () => (arrel.dataset.retolador = tria.value)
+      for (const b of document.querySelectorAll('[data-fons-nou]'))
+        b.onclick = () => (arrel.dataset.fons = b.dataset.fonsNou)
+
+      const jurat = document.getElementById('jurat')
+      jurat.oninput = () => {
+        jurat.style.setProperty('--part', `${jurat.value}%`)
+        document.getElementById('jurat-valor').textContent = `${jurat.value} %`
+      }
+      jurat.oninput()
+
+      // Triar: marca el que s'ha tocat. Sols els que són per triar-ne un desmarquen la resta.
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[aria-pressed], [role="radio"]')
+        if (!b || b.dataset.obre) return
+        const atribut = b.role === 'radio' ? 'aria-checked' : 'aria-pressed'
+        if (b.matches('.ut-tria')) {
+          const triada = b.getAttribute(atribut) !== 'true'
+          for (const meitat of b.closest('.ut-partit')?.children ?? [b])
+            meitat.setAttribute(atribut, triada)
+        } else
+          for (const x of b.parentElement.querySelectorAll(`[${atribut}]`))
+            x.setAttribute(atribut, x === b)
+      })
+
+      // El mateix que fan `Full` i `Menu` de React, sense les fletxes ni la cerca.
+      for (const b of document.querySelectorAll('[data-obre]')) {
+        const d = document.getElementById(b.dataset.obre)
+        b.addEventListener('click', () => {
+          d.showModal()
+          b.setAttribute('aria-expanded', true)
+          const q = b.getBoundingClientRect()
+          d.style.setProperty('--ample', `${Math.max(q.width, 240)}px`)
+          d.style.setProperty(
+            '--x',
+            `${b.matches('.ut-entrada') ? q.left : Math.max(8, q.right - d.offsetWidth)}px`,
+          )
+          d.style.setProperty(
+            '--y',
+            `${q.bottom + 6 + d.offsetHeight < innerHeight ? q.bottom + 6 : q.top - 6 - d.offsetHeight}px`,
+          )
+          d.addEventListener('close', () => b.setAttribute('aria-expanded', false), { once: true })
+        })
+      }
+      for (const d of document.querySelectorAll('dialog'))
+        d.addEventListener('click', (e) => {
+          if (e.target === d || e.target.closest('[data-tanca]')) d.close()
+        })
+    </script>
   </body>
 </html>
